@@ -83,7 +83,7 @@ create trigger on_auth_user_created
 
 -- Index
 create index entries_user_date_idx on entries(user_id, date desc);
-create index entries_user_month_idx on entries(user_id, date_trunc('month', date));
+create index entries_user_month_idx on entries(user_id, (date_trunc('month', date::timestamp)));
 ```
 
 ### 1.2 Next.js Setup
