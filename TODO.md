@@ -7,17 +7,17 @@
 
 ## Phase 1: Project Setup
 
-- [ ] 1.1 Create Supabase project + save credentials to `.env.local`
-- [ ] 1.2 Run SQL schema from SPEC.md §1.1 in Supabase SQL Editor
-- [ ] 1.3 Verify RLS policies are enabled on all 4 tables
-- [ ] 1.4 Enable Google OAuth provider in Supabase + configure redirect URLs
-- [ ] 1.5 `npx create-next-app` with TS + Tailwind + App Router + src
-- [ ] 1.6 Install deps: supabase-js, ssr, recharts, zod, react-hook-form, sonner, lucide-react, date-fns
-- [ ] 1.7 Initialize shadcn/ui + add base components (button, input, label, card, dialog, sheet, toast, tabs)
-- [ ] 1.8 Create `lib/supabase/server.ts` and `lib/supabase/client.ts`
-- [ ] 1.9 Create `middleware.ts` for auth session refresh
-- [ ] 1.10 Generate Supabase types (`npx supabase gen types typescript`)
-- [ ] 1.11 Smoke test: app starts, can connect to Supabase
+- [x] 1.1 Create Supabase project + save credentials to `.env.local`
+- [x] 1.2 Run SQL schema from SPEC.md §1.1 in Supabase SQL Editor
+- [x] 1.3 Verify RLS policies are enabled on all 4 tables
+- [x] 1.4 Enable Google OAuth provider in Supabase + configure redirect URLs
+- [x] 1.5 `npx create-next-app` with TS + Tailwind + App Router + src (installed Next 16 + React 19 + Tailwind v4)
+- [x] 1.6 Install deps: supabase-js, ssr, recharts, zod, react-hook-form, sonner, lucide-react, date-fns (zod v4, date-fns v4, recharts v3, sonner v2, lucide v1 — all major versions, watch for API changes)
+- [x] 1.7 Initialize shadcn/ui + add base components (button, input, label, card, dialog, sheet, sonner, tabs) — swapped `toast` for `sonner`; style=base-nova, baseColor=neutral, icons=lucide
+- [x] 1.8 Create `lib/supabase/server.ts` and `lib/supabase/client.ts` (use new `getAll`/`setAll` cookie API; `cookies()` is awaited per Next 16)
+- [x] 1.9 Create `src/proxy.ts` for auth session refresh (Next.js 16 renamed `middleware.ts` → `proxy.ts`; helper at `src/lib/supabase/proxy.ts`)
+- [x] 1.10 Generate Supabase types (`npx supabase gen types typescript`) → `src/lib/database.types.ts`; wired `<Database>` generic into server/client/proxy
+- [x] 1.11 Smoke test: app starts, can connect to Supabase — `npm run build` ✓, dev ready in 323ms, `/` Server Component calls `supabase.auth.getUser()` and renders `Supabase connection: OK`. Temp smoke page at `src/app/page.tsx` will be replaced by redirect logic in Phase 2.3
 
 **Commit suggestion**: `chore: initialize lazy-ledger project with Next.js + Supabase`
 

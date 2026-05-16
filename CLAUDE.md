@@ -2,6 +2,12 @@
 
 > *"สมุดบัญชีคนขี้เกียจ — บันทึกแค่ที่จำได้ พอ"*
 
+## Required Reading (before any task)
+
+- **`AGENTS.md`** — Next.js 16 has breaking changes from training data; before writing Next.js code (server actions, params, caching, routing), consult `node_modules/next/dist/docs/` for the current API
+- **`SPEC.md`** — feature-by-feature spec (referenced by Rule 1 below)
+- **`TODO.md`** — task tracker, single source of truth for progress (Rule 3 below)
+
 ## Overview
 
 Lazy Ledger is a personal finance tracking PWA focused on **quick daily entry** of large/memorable expenses (not every transaction). Built for solo use first, with potential to open up as micro-SaaS later.
@@ -93,8 +99,8 @@ When given a new task, **do not write code immediately**. First:
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router) + TypeScript
-- **Styling**: Tailwind CSS + shadcn/ui
+- **Framework**: Next.js 16 (App Router) + TypeScript + React 19
+- **Styling**: Tailwind CSS v4 + shadcn/ui
 - **Database + Auth**: Supabase (Postgres + Google OAuth)
 - **Charts**: Recharts
 - **PWA**: next-pwa or manual manifest + service worker
@@ -202,10 +208,12 @@ Bottom tab bar on mobile: [Entry] [Dashboard] [History] [Settings]
 
 ## Environment Variables
 
+Uses Supabase's new API key format (`sb_publishable_` / `sb_secret_`), not legacy JWT `anon` / `service_role`.
+
 ```
 NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=    # server-side only, never expose
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=    # safe in browser, RLS protects data
+SUPABASE_SECRET_KEY=                     # server-side only, never expose, bypasses RLS
 ```
 
 ## Build Order
@@ -227,3 +235,4 @@ See `SPEC.md` for detailed feature specs and `TODO.md` for task-level progress t
 - I can see at end of month: total spent, by category, vs income
 - I can install on home screen and use like a real app
 - I have used it daily for at least 1 month before considering opening to others
+

@@ -142,7 +142,7 @@ src/
     supabase/
       server.ts
       client.ts
-      middleware.ts
+      proxy.ts                # session refresh helper (used by src/proxy.ts)
     db/
       profiles.ts
       categories.ts
@@ -150,7 +150,7 @@ src/
       fixedExpenses.ts
     utils.ts
     types.ts
-  middleware.ts
+  proxy.ts                    # Next.js 16 proxy entry (was middleware.ts in v15)
 public/
   manifest.json
   icons/
