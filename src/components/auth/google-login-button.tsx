@@ -6,10 +6,8 @@ import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
-function getErrorMessage(error: unknown) {
-  return error instanceof Error
-    ? error.message
-    : "Sign-in failed. Try Google again.";
+function getErrorMessage() {
+  return "เข้าสู่ระบบไม่สำเร็จ ลองกด Google อีกครั้ง";
 }
 
 export function GoogleLoginButton({ className }: { className?: string } = {}) {
@@ -32,7 +30,7 @@ export function GoogleLoginButton({ className }: { className?: string } = {}) {
       }
     } catch (error) {
       console.error("Google sign-in failed", error);
-      toast.error(getErrorMessage(error));
+      toast.error(getErrorMessage());
       setIsLoading(false);
     }
   }
@@ -74,9 +72,9 @@ export function GoogleLoginButton({ className }: { className?: string } = {}) {
       </svg>
       <span aria-live="polite">
         {isLoading ? (
-          <>กำลังเปิด <span translate="no">Google</span>...</>
+          <>กำลังไปที่ <span translate="no">Google</span>...</>
         ) : (
-          <>ดำเนินการต่อด้วย <span translate="no">Google</span></>
+          <>เข้าสู่ระบบด้วย <span translate="no">Google</span></>
         )}
       </span>
       {isLoading && (
