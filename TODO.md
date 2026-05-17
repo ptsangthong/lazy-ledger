@@ -25,15 +25,16 @@
 
 ## Phase 2: Auth + Onboarding
 
-- [ ] 2.1 Build `/login` page (Google sign-in button + tagline)
-- [ ] 2.2 Build `/auth/callback/route.ts` to handle OAuth redirect
-- [ ] 2.3 Build root `/` redirect logic (login -> onboarding -> entry based on state)
-- [ ] 2.4 Build `/onboarding` Step 1 (รายได้)
-- [ ] 2.5 Build `/onboarding` Step 2 (รายจ่ายประจำ list)
-- [ ] 2.6 Build `/onboarding` Step 3 (สร้างหมวด + "เพิ่ม 6 หมวดยอดนิยม" preset button)
-- [ ] 2.7 Wire onboarding submit -> save to DB + set `profiles.onboarded = true`
-- [ ] 2.8 Test full flow: Google login -> onboarding -> /entry
-- [ ] 2.9 Test edge case: refresh during onboarding -> resumes at correct step
+- [x] 2.1 Build `/login` page (Google sign-in button + tagline)
+- [x] 2.2 Build `/auth/callback/route.ts` to handle OAuth redirect
+- [x] 2.3 Build root `/` redirect logic (login -> onboarding -> entry based on state)
+- [x] 2.4 Build `/onboarding` Step 1 (รายได้)
+- [x] 2.5 Build `/onboarding` Step 2 (รายจ่ายประจำ list)
+- [x] 2.6 Build `/onboarding` Step 3 (สร้างหมวด + "เพิ่ม 6 หมวดยอดนิยม" preset button)
+- [x] 2.7 Wire onboarding submit -> save to DB + set `profiles.onboarded = true`
+- [x] 2.8 Improve `/login` accessibility, responsive behavior, and visual polish
+- [x] 2.9 Test full flow: Google login -> onboarding -> /entry
+- [x] 2.10 Test edge case: refresh during onboarding -> resumes at correct step
 
 **Commit suggestion**: `feat(auth): google login + 3-step onboarding`
 

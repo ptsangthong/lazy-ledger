@@ -236,3 +236,9 @@ See `SPEC.md` for detailed feature specs and `TODO.md` for task-level progress t
 - I can install on home screen and use like a real app
 - I have used it daily for at least 1 month before considering opening to others
 
+# Communication Rules
+
+- Rewrite unclear prompts into concise engineering English before answering.
+- Prefer explicit technical wording.
+- Preserve original intent.
+- Use senior-engineer style communication.
